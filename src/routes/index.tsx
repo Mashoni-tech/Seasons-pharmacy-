@@ -1,0 +1,61 @@
+Import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowRight, Clock3, Cross, Droplets, HeartPulse, MapPin, Menu, MessageCircle, Pill, ShieldCheck, Sparkles, Sun, Waves, X, Accessibility, CreditCard, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ADDRESS, DIRECTIONS, dripGoals, getStoreStatus, openingHours, whatsappLink } from "@/lib/pharmacy";
+import storefront from "../assets/storefront.jpg.asset.json";
+import counter from "../assets/counter.jpg.asset.json";
+import dripBar from "../assets/drip-bar.jpg.asset.json";
+import lounge from "../assets/lounge.jpg.asset.json";
+import checkup from "../assets/checkup.jpg.asset.json";
+
+const pageTitle = "Seasons Pharmacy & IV Drip Bar | Acornhoek";
+const pageDescription = "Community pharmacy and personalised IV drip therapy at Shop 1, Tintswalo Hospital, Acornhoek. View SAST opening hours and enquire on WhatsApp.";
+export const Route = createFileRoute("/")({
+  head: () => ({ meta: [
+    { title: pageTitle }, { name: "description", content: pageDescription },
+    { property: "og:title", content: pageTitle }, { property: "og:description", content: pageDescription },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  component: Index,
+});
+const navigation = [{ label: "Our services", href: "#services" }, { label: "IV Drip Bar", href: "#iv-bar" }, { label: "Opening hours", href: "#hours" }, { label: "Find us", href: "#location" }];
+const services = [
+  { title: "Prescription Dispensing", text: "Prompt script fulfillment for hospital outpatients, acute treatments, and monthly chronic medication refills.", icon: Pill, number: "01", tag: "Everyday care" },
+  { title: "IV Drip Bar Therapy", text: "Targeted vitamin, hydration, immune-support, and energy-recovery infusions, personalised by our professional team.", icon: Droplets, number: "02", tag: "Restorative wellness" },
+  { title: "Over-the-Counter Care", text: "Everyday wellness essentials, pain relief, cold & flu remedies, maternal care, and daily vitamins with pharmacist advice.", icon: HeartPulse, number: "03", tag: "Expert guidance" },
+];
+const dripIcons = [Waves, ShieldCheck, Sun, Sparkles];
+function Brand({ footer = false }: { footer?: boolean }) {
+  return <a href="#" className={`brand ${footer ? "brand-footer" : ""}`} aria-label="Seasons Pharmacy home"><span className="brand-mark" aria-hidden="true"><span /></span><span><strong>Seasons Pharmacy</strong><small>& IV Drip Bar</small></span></a>;
+}
+function Index() {
+  const [status, setStatus] = useState<ReturnType<typeof getStoreStatus> | null>(null);
+  const [year, setYear] = useState(2026);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const update = () => { const now = new Date(); setStatus(getStoreStatus(now)); setYear(now.getFullYear()); };
+    update();
+    const timer = window.setInterval(update, 15000);
+    const elements = root.current?.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("revealed"); observer.unobserve(entry.target); } });
+    }, { threshold: 0.08 });
+    elements?.forEach((element) => observer.observe(element));
+    return () => { window.clearInterval(timer); observer.disconnect(); };
+  }, []);
+  const mapKey = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY"];
+  const mapUrl = mapKey ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(mapKey)}&q=${encodeURIComponent("Tintswalo Hospital, Acornhoek, South Africa")}&zoom=15` : null;
+  return <div ref={root} className="site-shell">
+    <div className="status-bar"><div className="page-container status-inner"><span className="live-status" aria-live="polite"><span className={`status-dot ${status?.isOpen ? "is-open" : ""}`} />{status?.label ?? "Store hours · SAST"}<span className="status-zone">SAST</span></span><span className="status-address"><MapPin size={13} />{ADDRESS}</span></div></div>
+    <header className="site-header"><div className="page-container nav-inner"><Brand /><nav className="desktop-nav" aria-label="Main navigation">{navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav><div className="nav-actions"><Button asChild className="whatsapp-button shimmer"><a href={whatsappLink()} target="_blank" rel="noreferrer"><MessageCircle /> <span>WhatsApp Us</span></a></Button><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div></div>{menuOpen && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{navigation.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}<ArrowRight size={16} /></a>)}</nav>}</header>
+    <main>
+      <section className="hero"><img className="hero-photo" src={storefront.url} alt="Seasons Pharmacy storefront at Tintswalo Hospital" fetchPriority="high" /><div className="hero-wash" /><div className="page-container hero-inner"><div className="hero-content"><p className="eyebrow hero-badge"><Cross size={14} /> Clinical Excellence in Acornhoek</p><h1>Your destination for <span className="gradient-text">wellness & restoration.</span></h1><p className="hero-copy">Trusted community healthcare, close to home. Rapid prescription fulfillment, professional pharmacist advice, and customised vitamin infusions near Tintswalo Hospital.</p><div className="hero-buttons"><Button asChild size="lg" className="shimmer"><a href="#iv-bar">Explore IV Drip Menu <ArrowRight /></a></Button><Button asChild size="lg" variant="outline"><a href="#hours"><Clock3 /> View Operating Hours</a></Button></div><div className="hero-assurances"><span><ShieldCheck size={17} /> Professional care</span><span><HeartPulse size={17} /> Personalised wellness</span></div></div><div className="hero-caption"><MapPin size={16} /><span>Your neighbourhood pharmacy<br /><strong>Tintswalo Hospital · Acornhoek</strong></span></div></div></section>
+      <section id="services" className="section services-section"><div className="page-container"><div className="section-heading reveal"><div><p className="eyebrow">Care for every season of life</p><h2>Everything You Need<br className="desktop-break" /> Under One Roof</h2></div><p>From your everyday essentials to a little extra support — our team is here for you.</p></div><div className="service-grid">{services.map((service) => <article key={service.title} className="service-card reveal"><div className="service-card-top"><span className="icon-tile"><service.icon size={27} strokeWidth={1.6} /></span><span className="card-number">{service.number}</span></div><h3>{service.title}</h3><p>{service.text}</p><span className="service-tag"><Check size={14} />{service.tag}</span></article>)}</div><div className="care-strip reveal"><img src={counter.url} alt="A pharmacist assisting a customer at Seasons Pharmacy" loading="lazy" /><div><p className="eyebrow">A familiar face. A helping hand.</p><h3>Good health starts with a conversation.</h3><p>Speak to our team about your medication and wellness needs.</p></div><Button asChild variant="outline"><a href={whatsappLink()} target="_blank" rel="noreferrer">Let’s talk <ArrowRight /></a></Button></div></div></section>
+      <section id="iv-bar" className="section iv-section"><div className="page-container"><div className="iv-intro reveal"><div className="iv-copy"><p className="eyebrow">The Seasons IV Drip Bar</p><h2>A moment to reset.<br /><span className="gradient-text">Care made for you.</span></h2><p>Settle into our calm, comfortable lounge. Explore targeted infusions and find the right support for your wellness goals with our team.</p><div className="iv-assurance"><ShieldCheck size={21} /><span>Every infusion is subject to a professional assessment of your needs and suitability.</span></div></div><div className="iv-photos"><img src={dripBar.url} alt="A client relaxing during an IV drip at Seasons Pharmacy" loading="lazy" /><img src={lounge.url} alt="The comfortable Seasons IV drip lounge" loading="lazy" /><span className="photo-label"><Droplets size={14} /> Your space to recharge</span></div></div><div className="drip-heading reveal"><h3>Tap a Drip Goal to Enquire Instantly</h3><span>Personalised care, one conversation away</span></div><div className="drip-grid">{dripGoals.map((goal, index) => { const Icon = dripIcons[index] ?? Droplets; return <a key={goal.title} href={whatsappLink(goal.message)} target="_blank" rel="noreferrer" className="drip-card reveal" aria-label={`Enquire about ${goal.title} on WhatsApp`}><div className="drip-card-top"><Icon size={27} strokeWidth={1.5} /><span className="drip-badge">{goal.badge}</span></div><h3>{goal.title}</h3><p>{goal.description}</p><span className="drip-enquire">Enquire on WhatsApp <ArrowRight size={18} /></span></a>; })}</div></div></section>
+      <section className="section visit-section"><div className="page-container"><div className="section-heading reveal"><div><p className="eyebrow">We’re here when you need us</p><h2>Your care. Your community.</h2></div><p>Find us at Tintswalo Hospital, in the heart of Acornhoek.</p></div><div className="visit-grid"><div id="hours" className="hours-panel reveal"><div className="panel-title"><span className="icon-tile"><Clock3 size={24} /></span><div><h3>Opening Hours</h3><p>South African Standard Time (SAST)</p></div></div><div className="hours-status"><span className={`status-dot ${status?.isOpen ? "is-open" : ""}`} />{status?.label ?? "Store hours · SAST"}</div><dl className="hours-list">{openingHours.map((hour) => <div key={hour.day}><dt>{hour.day}</dt><dd className={hour.time === "Closed" ? "closed-hours" : ""}>{hour.time}</dd></div>)}</dl><div className="after-hours"><MessageCircle size={21} /><div><strong>Need an urgent collection after hours?</strong><p>Message us on WhatsApp to enquire about arrangements. Availability is subject to confirmation by our team.</p><a href={whatsappLink("Hi Seasons Pharmacy, I would like to enquire about an urgent after-hours collection.")} target="_blank" rel="noreferrer">Send an enquiry <ArrowRight size={14} /></a></div></div><img className="hours-photo" src={checkup.url} alt="A blood pressure check at Seasons Pharmacy" loading="lazy" /><p className="photo-credit">Business photos from Google Maps · Seasons Pharmacy</p></div><div id="location" className="location-panel reveal"><div className="map-container">{mapUrl ? <iframe title="Google Map of Tintswalo Hospital, Acornhoek" src={mapUrl} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /> : <a href={DIRECTIONS} target="_blank" rel="noreferrer"><MapPin />View Tintswalo Hospital on Google Maps<ArrowRight /></a>}</div><div className="location-details"><p className="eyebrow">A little closer to better health</p><h3>Visit Us</h3><p className="location-address"><MapPin size={20} /><span>{ADDRESS}<br />South Africa</span></p><div className="location-features"><span><Accessibility size={17} /> Wheelchair accessible</span><span><CreditCard size={17} /> Card & NFC payments</span></div><div className="location-buttons"><Button asChild className="shimmer"><a href={whatsappLink()} target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp Us</a></Button><Button asChild variant="outline"><a href={DIRECTIONS} target="_blank" rel="noreferrer">Get Directions <ArrowRight /></a></Button></div></div></div></div></div></section>
+    </main>
+    <footer className="site-footer"><div className="page-container"><div className="footer-top"><Brand footer /><p>Community care.<br />For a healthier you.</p><a href="#" className="back-top">Back to top <ArrowDown size={16} /></a></div><div className="footer-bottom"><span>© {year} Seasons Pharmacy Acornhoek. All rights reserved.</span><span>Seasons Pharmacy & IV Drip Bar</span></div></div></footer>
+  </div>;
+    }
