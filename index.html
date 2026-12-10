@@ -1,10 +1,11 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Seasons Pharmacy &amp; IV Drip Bar | Acornhoek</title>
-  <meta name="description" content="Seasons Pharmacy & IV Drip Bar at Shop 1, Tintswalo Hospital, Canhuk Dr, Acornhoek. Prescription care, wellness consultations, and IV hydration therapy." />
+  <meta name="description" content="Seasons Pharmacy & IV Drip Bar at Shop 1, Tintswalo Hospital, Canhuk Dr, Acornhoek. Prescription dispensing, healthcare advice, and IV hydration therapy." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,8 +29,6 @@
               800: '#0b4a39',
               700: '#0f634c',
             },
-            emeraldPulse: '#10b981',
-            mintGlow: '#a7f3d0',
           }
         }
       }
@@ -48,7 +47,7 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Floating Background Orbs (Zero Image Dependency) */
+    /* Ambient Floating Background Orbs (Zero External Images) */
     @keyframes floatSlow {
       0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
       50% { transform: translate3d(24px, -28px, 0) scale(1.06); }
@@ -77,7 +76,7 @@
     /* Framer-Motion Style Scroll Reveal States */
     .reveal {
       opacity: 0;
-      transform: translateY(28px) scale(0.97);
+      transform: translateY(26px) scale(0.97);
       transition: opacity 0.75s var(--spring-ease), transform 0.75s var(--spring-ease);
       will-change: opacity, transform;
     }
@@ -88,7 +87,7 @@
 
     .reveal-left {
       opacity: 0;
-      transform: translateX(-32px);
+      transform: translateX(-28px);
       transition: opacity 0.75s var(--spring-ease), transform 0.75s var(--spring-ease);
     }
     .reveal-left.is-visible {
@@ -98,7 +97,7 @@
 
     .reveal-right {
       opacity: 0;
-      transform: translateX(32px);
+      transform: translateX(28px);
       transition: opacity 0.75s var(--spring-ease), transform 0.75s var(--spring-ease);
     }
     .reveal-right.is-visible {
@@ -116,7 +115,7 @@
       border-color: rgba(16, 185, 129, 0.45);
     }
 
-    /* Button Sheen Effect */
+    /* Button Sheen & Spring Tap Effect */
     .btn-sheen {
       position: relative;
       overflow: hidden;
@@ -152,7 +151,13 @@
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
 
-  <!-- Top Live Status & Location Bar -->
+  <!-- Toast Notification (Replaces alert() cleanly) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-forest-950 text-white border border-emerald-500/40 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Address copied to clipboard!</span>
+  </div>
+
+  <!-- 1. Top Live Status & Contact Bar -->
   <div class="bg-forest-950 text-emerald-50 text-xs sm:text-sm border-b border-emerald-900/60">
     <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
@@ -163,7 +168,9 @@
         <span id="live-status-text" class="font-medium tracking-wide">Checking live pharmacy hours...</span>
       </div>
       <div class="flex items-center gap-4 text-emerald-200/90">
-        <span class="hidden md:inline">Shop 1, Tintswalo Hospital, Canhuk Dr, Acornhoek</span>
+        <a href="#directions" class="hidden md:inline hover:text-white transition-colors">
+          Shop 1, Tintswalo Hospital, Canhuk Dr, Acornhoek
+        </a>
         <a href="tel:+27671236808" class="font-semibold text-white hover:text-emerald-300 transition-colors">
           067 123 6808
         </a>
@@ -171,10 +178,10 @@
     </div>
   </div>
 
-  <!-- Sticky Glass Navbar -->
+  <!-- 2. Sticky Glass Navbar -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 border-b border-emerald-950/10 transition-all">
     <div class="max-w-6xl mx-auto px-4 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Pure Vector Brand Mark (Zero External Images) -->
+      <!-- Pure Vector Brand Mark -->
       <a href="#" class="flex items-center gap-3 group">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-forest-800 to-emerald-500 flex items-center justify-center text-white shadow-md group-hover:rotate-6 transition-transform duration-300">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -192,15 +199,15 @@
         </div>
       </a>
 
-      <!-- Desktop Nav -->
+      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-forest-900/80">
         <a href="#services" class="hover:text-emerald-700 transition-colors">Services</a>
         <a href="#iv-bar" class="hover:text-emerald-700 transition-colors">IV Drip Bar</a>
+        <a href="#directions" class="hover:text-emerald-700 transition-colors">Directions</a>
         <a href="#hours" class="hover:text-emerald-700 transition-colors">Hours &amp; Access</a>
-        <a href="#location" class="hover:text-emerald-700 transition-colors">Location</a>
       </nav>
 
-      <!-- Primary WhatsApp Action -->
+      <!-- Direct WhatsApp CTA -->
       <div class="flex items-center gap-2.5">
         <a
           href="https://wa.me/27671236808?text=Hello%20Seasons%20Pharmacy%20%26%20IV%20Drip%20Bar%2C%20I%20would%20like%20to%20enquire%20about..."
@@ -217,13 +224,11 @@
     </div>
   </header>
 
-  <!-- Hero Section with Live Ambient Motion & Vector Graphics -->
+  <!-- 3. Hero Section -->
   <section class="relative overflow-hidden bg-gradient-to-b from-forest-950 via-forest-900 to-forest-800 text-white py-16 sm:py-24">
     <!-- Animated Gradient Orbs -->
     <div class="orb-1 pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl"></div>
     <div class="orb-2 pointer-events-none absolute -bottom-28 -right-20 w-[28rem] h-[28rem] rounded-full bg-teal-400/15 blur-3xl"></div>
-
-    <!-- Subtle Geometric Grid Overlay -->
     <div class="pointer-events-none absolute inset-0 opacity-[0.06]" style="background-image: radial-gradient(#a7f3d0 1px, transparent 1px); background-size: 26px 26px;"></div>
 
     <div class="relative max-w-6xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
@@ -239,7 +244,7 @@
         </h1>
 
         <p class="text-emerald-100/85 text-base sm:text-lg max-w-xl leading-relaxed">
-          Conveniently located at Tintswalo Hospital on Canhuk Drive. Fast prescription dispensing, trusted healthcare guidance, and revitalizing IV hydration therapy—open 7 days a week.
+          Located right at Tintswalo Hospital on Canhuk Drive. Fast prescription dispensing, trusted healthcare guidance, and revitalizing IV hydration therapy—open 7 days a week.
         </p>
 
         <div class="flex flex-wrap items-center gap-3.5 pt-2">
@@ -264,10 +269,21 @@
             </svg>
             <span>Call 067 123 6808</span>
           </a>
+
+          <a
+            href="#directions"
+            class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 text-emerald-200 font-semibold px-5 py-3.5 rounded-2xl transition-all"
+          >
+            <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+            </svg>
+            <span>Get Directions</span>
+          </a>
         </div>
       </div>
 
-      <!-- Right Column: Live Interactive Status Card (Zero External Images) -->
+      <!-- Right Column: Live Storefront Pulse Card -->
       <div class="lg:col-span-5 reveal-right is-visible">
         <div class="motion-card tilt-card rounded-3xl bg-white/10 border border-white/15 backdrop-blur-xl p-6 sm:p-7 shadow-2xl">
           <div class="flex items-center justify-between pb-4 border-b border-white/10">
@@ -298,9 +314,83 @@
             </svg>
           </div>
 
-          <!-- Quick Facts List -->
+          <!-- Quick Verified Facts -->
           <ul class="space-y-3 text-sm text-emerald-50/90">
             <li class="flex items-start gap-3">
               <span class="mt-0.5 text-emerald-300">&#10003;</span>
               <span><strong>Address:</strong> Shop 1, Tintswalo Hospital, Canhuk Dr, Acornhoek-A, 1360</span>
-              
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 text-emerald-300">&#10003;</span>
+              <span><strong>Accessibility:</strong> Wheelchair-accessible entrance &amp; parking lot</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 text-emerald-300">&#10003;</span>
+              <span><strong>Payments:</strong> Debit cards, credit cards &amp; NFC tap-to-pay</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Core Pharmacy & Wellness Services -->
+  <section id="services" class="py-16 sm:py-24 max-w-6xl mx-auto px-4">
+    <div class="max-w-2xl reveal">
+      <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Healthcare &amp; Wellness</span>
+      <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-forest-950 mt-2">
+        Everything You Need Under One Roof
+      </h2>
+      <p class="text-forest-900/75 mt-3 text-sm sm:text-base leading-relaxed">
+        Designed for quick, reliable visits right beside Tintswalo Hospital—whether you are collecting chronic medication or booking a restorative IV drip.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+      <!-- Card 1 -->
+      <div class="reveal motion-card tilt-card rounded-3xl bg-white p-7 border border-emerald-950/10 shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-3-3v6m-7 4h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z" />
+          </svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-forest-950">Prescription Dispensing</h3>
+        <p class="text-sm text-forest-900/75 mt-2 leading-relaxed">
+          Prompt, accurate script fulfillment for hospital outpatients, acute treatments, and monthly chronic medication refills.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="reveal motion-card tilt-card rounded-3xl bg-white p-7 border border-emerald-950/10 shadow-sm" style="transition-delay: 80ms;">
+        <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3.5 4.5-6 7.8-6 11a6 6 0 0 0 12 0c0-3.2-2.5-6.5-6-11Z" />
+          </svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-forest-950">IV Drip Bar Therapy</h3>
+        <p class="text-sm text-forest-900/75 mt-2 leading-relaxed">
+          Targeted vitamin, hydration, immune-support, and energy-recovery infusions administered in a clean, welcoming clinical setting.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="reveal motion-card tilt-card rounded-3xl bg-white p-7 border border-emerald-950/10 shadow-sm" style="transition-delay: 160ms;">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-forest-950">Over-the-Counter &amp; Care</h3>
+        <p class="text-sm text-forest-900/75 mt-2 leading-relaxed">
+          Everyday wellness essentials, pain relief, cold &amp; flu remedies, maternal care, and daily vitamins with personal pharmacist advice.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Interactive IV Drip Bar Menu -->
+  <section id="iv-bar" class="py-16 sm:py-24 bg-forest-950 text-white relative overflow-hidden">
+    <div class="orb-1 pointer-events-none absolute top-10 right-10 w-80 h-80 rounded-full bg-emerald-500/15 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 relative">
+      <div class="flex flex-col md:flex-row md:items-end justify-between g
